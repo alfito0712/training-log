@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* =========================================
+   RUNLOG - DARK FORM STYLE
+========================================= */
+
+.runlog-form input,
+.runlog-form select,
+.runlog-form textarea {
+    background-color: #222622 !important;
+    color: #ffffff !important;
+    border: 1px solid #343a34 !important;
+    border-radius: 12px !important;
+}
+
+/* Placeholder */
+.runlog-form input::placeholder,
+.runlog-form textarea::placeholder {
+    color: #858b85 !important;
+    opacity: 1;
+}
+
+/* Focus */
+.runlog-form input:focus,
+.runlog-form select:focus,
+.runlog-form textarea:focus {
+    background-color: #222622 !important;
+    border-color: #a3e635 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(163, 230, 53, 0.15) !important;
+}
+
+/* Dropdown options */
+.runlog-form select option {
+    background-color: #222622;
+    color: #ffffff;
+}
+
+/* Date picker icon */
+.runlog-form input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
