@@ -6,6 +6,7 @@ use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TrainingInsightController;
+use App\Http\Controllers\WeightTrainingController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -63,6 +64,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::patch('/schedules/{schedule}/complete', [ScheduleController::class, 'complete'])
         ->name('schedules.complete');
+
+    // Weight Training Routes
+Route::resource('weight-trainings', WeightTrainingController::class);
 });
 
 // Breeze Authentication

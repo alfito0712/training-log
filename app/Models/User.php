@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\WeightTraining;
 
 #[Fillable(['name', 'email', 'password', 'weekly_goal_km'])]
 #[Hidden(['password', 'remember_token'])]
@@ -39,5 +40,10 @@ class User extends Authenticatable
 public function schedules(): HasMany
 {
     return $this->hasMany(Schedule::class);
+}
+
+public function weightTrainings(): HasMany
+{
+    return $this->hasMany(WeightTraining::class);
 }
 }

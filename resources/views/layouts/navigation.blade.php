@@ -43,6 +43,15 @@
                         Training History
                     </x-nav-link>
 
+                    <!-- Weight Training -->
+<x-nav-link
+    :href="route('weight-trainings.index')"
+    :active="request()->routeIs('weight-trainings.*')"
+    class="text-gray-300 hover:text-lime-400"
+>
+    Weight Training
+</x-nav-link>
+
                     <!-- Training Insight -->
                     <x-nav-link
                         :href="route('insights.index')"
@@ -174,7 +183,16 @@
                 Training Insight
             </x-responsive-nav-link>
 
+           <!-- Weight Training -->
+<x-responsive-nav-link
+    :href="route('weight-trainings.index')"
+    :active="request()->routeIs('weight-trainings.*')"
+    class="text-gray-300 hover:text-lime-400"
+>
+    Weight Training
+</x-responsive-nav-link>
         </div>
+
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-800">

@@ -292,6 +292,107 @@
 
 </div>
 
+<!-- ============================= -->
+<!-- WEIGHT TRAINING OVERVIEW -->
+<!-- ============================= -->
+
+<div class="mb-8">
+
+    <div class="mb-5">
+        <h2 class="text-xl font-bold text-white">
+            Weight Training Overview
+        </h2>
+
+        <p class="text-sm text-gray-400 mt-1">
+            Statistik seluruh aktivitas latihan beban yang tercatat
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <!-- Total Weight Sessions -->
+        <div class="bg-[#1B201C] border border-[#2C332D]
+                    rounded-2xl p-6 hover:border-lime-400 transition">
+
+            <p class="text-gray-400 text-sm">
+                Total Weight Sessions
+            </p>
+
+            <h2 class="text-3xl font-bold text-lime-400 mt-3">
+                {{ $totalWeightSessions }}
+                <span class="text-base">Sessions</span>
+            </h2>
+
+            <p class="text-xs text-gray-500 mt-2">
+                Total sesi latihan beban
+            </p>
+        </div>
+
+        <!-- Total Exercises -->
+        <div class="bg-[#1B201C] border border-[#2C332D]
+                    rounded-2xl p-6 hover:border-lime-400 transition">
+
+            <p class="text-gray-400 text-sm">
+                Total Exercises
+            </p>
+
+            <h2 class="text-3xl font-bold text-lime-400 mt-3">
+                {{ $totalWeightExercises }}
+                <span class="text-base">Exercises</span>
+            </h2>
+
+            <p class="text-xs text-gray-500 mt-2">
+                Total gerakan latihan
+            </p>
+        </div>
+
+        <!-- Total Sets -->
+        <div class="bg-[#1B201C] border border-[#2C332D]
+                    rounded-2xl p-6 hover:border-lime-400 transition">
+
+            <p class="text-gray-400 text-sm">
+                Total Sets
+            </p>
+
+            <h2 class="text-3xl font-bold text-lime-400 mt-3">
+                {{ $totalWeightSets }}
+                <span class="text-base">Sets</span>
+            </h2>
+
+            <p class="text-xs text-gray-500 mt-2">
+                Total set dari seluruh latihan
+            </p>
+        </div>
+
+        <!-- Total Training Volume -->
+        <div class="bg-[#1B201C] border border-[#2C332D]
+                    rounded-2xl p-6 hover:border-lime-400 transition">
+
+            <p class="text-gray-400 text-sm">
+                Total Training Volume
+            </p>
+
+            <h2 class="text-3xl font-bold text-lime-400 mt-3">
+                {{ number_format($totalWeightVolume, 2) }}
+                <span class="text-base">kg</span>
+            </h2>
+
+            <p class="text-xs text-gray-500 mt-2">
+                Total volume seluruh latihan beban
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ route('weight-trainings.index') }}"
+           class="inline-block text-sm font-semibold text-lime-400
+                  hover:text-lime-300 transition">
+            View Weight Training History →
+        </a>
+    </div>
+
+</div>
 
 <!-- ============================= -->
 <!-- WEEKLY RUNNING ACTIVITY -->

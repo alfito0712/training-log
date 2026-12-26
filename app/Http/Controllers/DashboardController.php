@@ -6,6 +6,7 @@ use App\Models\Training;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Models\WeightTraining;
 
 class DashboardController extends Controller
 {
@@ -126,6 +127,36 @@ class DashboardController extends Controller
         $totalSessions = $allTrainings->count();
         $longestRun = $allTrainings->max('distance') ?? 0;
 
+// ======================================
+// WEIGHT TRAINING STATISTICS
+// ======================================
+
+$allWeightTrainings = Auth::user()
+    ->weightTrainings()
+    ->with('exercises')
+    ->get();
+
+// Total sesi Weight Training
+$totalWeightSessions = $allWeightTrainings->count();
+
+// Total exercises
+$totalWeightExercises = $allWeightTrainings->sum(function ($training) {
+    return $training->exercises->count();
+});
+
+// Total sets
+$totalWeightSets = $allWeightTrainings->sum(function ($training) {
+    return $training->exercises->sum('sets');
+});
+
+// Total training volume
+$totalWeightVolume = $allWeightTrainings->sum(function ($training) {
+    return $training->exercises->sum(function ($exercise) {
+        return $exercise->sets
+            * $exercise->reps
+            * $exercise->weight_kg;
+    });
+});
         // ======================================
         // BEST PACE
         // ======================================
@@ -229,7 +260,11 @@ class DashboardController extends Controller
             'weeklyProgressStatus',
             'weeklyGoal',
             'weeklyGoalProgress',
-            'weeklyGoalRemaining'
+            'weeklyGoalRemaining',
+            'totalWeightSessions',
+            'totalWeightExercises',
+            'totalWeightSets',
+            'totalWeightVolume'
         ));
     }
 
