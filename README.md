@@ -1,58 +1,169 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RUNLOG --- Training Log for Runner
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+RUNLOG adalah aplikasi web untuk membantu pelari mencatat, mengelola,
+dan mengevaluasi aktivitas latihan lari. Aplikasi ini menyediakan
+pencatatan riwayat latihan, pengaturan jadwal, latihan kekuatan, serta
+ringkasan dan insight perkembangan latihan.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   **Dashboard** --- menampilkan ringkasan aktivitas latihan.
+-   **Running Schedule** --- mengelola jadwal latihan lari, termasuk
+    jenis latihan dan target jarak/durasi.
+-   **Training History** --- mencatat dan melihat riwayat latihan,
+    seperti tanggal, jarak, durasi, pace, jumlah langkah, dan kalori.
+-   **Training Insight** --- menyajikan ringkasan atau insight
+    berdasarkan data latihan.
+-   **Weight Training** --- mencatat sesi latihan kekuatan beserta
+    daftar gerakan, set, repetisi, dan beban.
+-   **Profile** --- menampilkan dan mengelola informasi profil serta
+    target latihan mingguan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   **Backend:** Laravel (PHP)
+-   **Database:** MySQL
+-   **Frontend:** Blade, HTML, CSS, dan JavaScript
+-   **Build tools:** Vite dan npm
 
-## Learning Laravel
+> Versi dependensi mengikuti konfigurasi yang tersedia pada repository
+> (`composer.json` dan `package.json`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Persyaratan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pastikan perangkat sudah memiliki:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+-   PHP dan Composer
+-   MySQL
+-   Node.js dan npm
+-   Git
 
-## Agentic Development
+Ekstensi PHP yang dibutuhkan mengikuti persyaratan Laravel dan paket
+yang digunakan oleh proyek.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi dan Menjalankan Aplikasi
 
-```bash
-composer require laravel/boost --dev
+### 1. Clone repository
 
-php artisan boost:install
+``` bash
+git clone https://github.com/alfito0712/training-log.git
+cd training-log
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install dependensi PHP
 
-## Contributing
+``` bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Buat file konfigurasi lingkungan
 
-## Code of Conduct
+Salin `.env.example` menjadi `.env`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Windows PowerShell:
 
-## Security Vulnerabilities
+``` powershell
+Copy-Item .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+macOS/Linux:
 
-## License
+``` bash
+cp .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Atur koneksi database
+
+Buat database MySQL, misalnya dengan nama `training_log`, lalu sesuaikan
+konfigurasi berikut pada file `.env`:
+
+``` env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=training_log
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan konfigurasi MySQL di
+komputer masing-masing.
+
+### 5. Buat application key
+
+``` bash
+php artisan key:generate
+```
+
+### 6. Jalankan migrasi database
+
+``` bash
+php artisan migrate
+```
+
+### 7. Install dependensi frontend
+
+``` bash
+npm install
+```
+
+### 8. Build aset frontend
+
+``` bash
+npm run build
+```
+
+### 9. Jalankan server Laravel
+
+``` bash
+php artisan serve
+```
+
+Buka alamat berikut di browser:
+
+``` text
+http://127.0.0.1:8000
+```
+
+Untuk menjalankan server agar dapat diakses dari perangkat lain dalam
+jaringan lokal:
+
+``` bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+## Struktur Data
+
+Secara umum, aplikasi mengelola data berikut:
+
+-   **Users** --- akun pengguna dan target jarak latihan mingguan.
+-   **Trainings** --- catatan aktivitas lari.
+-   **Schedules** --- jadwal dan target latihan.
+-   **Weight Trainings** --- sesi latihan kekuatan.
+-   **Weight Training Exercises** --- detail gerakan pada setiap sesi
+    latihan kekuatan.
+
+## API
+
+Repository ini juga memiliki endpoint REST API yang digunakan untuk
+mendukung integrasi aplikasi Android. Endpoint API yang tersedia
+mencakup autentikasi, jadwal lari, riwayat latihan, dan latihan
+kekuatan. Endpoint yang memerlukan autentikasi menggunakan token Laravel
+Sanctum.
+
+## Catatan Pengembangan
+
+-   Jangan mengunggah file `.env` atau kredensial database ke
+    repository.
+-   Gunakan `.env.example` sebagai acuan konfigurasi lokal.
+-   Setelah mengubah dependensi PHP, jalankan `composer install` atau
+    `composer update` sesuai kebutuhan.
+-   Setelah mengubah dependensi frontend, jalankan `npm install` dan
+    build ulang aset.
+-   Untuk pengembangan lokal, pastikan layanan MySQL aktif sebelum
+    menjalankan migrasi atau aplikasi.
+
+## Lisensi
+
+Lisensi proyek belum ditentukan. Silakan tambahkan file `LICENSE`
+apabila proyek akan didistribusikan dengan lisensi tertentu.
